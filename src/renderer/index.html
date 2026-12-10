@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+  <title>Yedili Launcher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg"></div>
+
+  <!-- ===== GIRIS EKRANI ===== -->
+  <main id="auth" class="screen">
+    <img class="logo-big" src="../../assets/logo.png" alt="YediliNETWORK">
+    <h1>Yedili Launcher</h1>
+
+    <section class="card step" id="stepMs">
+      <div class="step-head"><span class="num">1</span><h2>Microsoft hesabı</h2><span id="msBadge" class="badge hidden">Bağlı</span></div>
+      <p class="muted">Oyunu başlatmak için Minecraft Java Edition satın almış resmi hesabın gerekir.</p>
+      <div id="msAction">
+        <button id="btnMs" class="btn primary">Microsoft ile bağlan</button>
+        <a class="link" href="https://www.minecraft.net/tr-tr/store/minecraft-java-bedrock-edition-pc" target="_blank">Oyunu satın al / hesap oluştur</a>
+      </div>
+      <p id="msName" class="who hidden"></p>
+    </section>
+
+    <section class="card step disabled" id="stepYedili">
+      <div class="step-head"><span class="num">2</span><h2>Yedili hesabı</h2></div>
+      <p class="muted">Sunucudaki (AuthMe) hesabın. Kullanıcı adın Microsoft hesabındaki oyun adınla aynıdır.</p>
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Giriş yap</button>
+        <button class="tab" data-tab="register">Kayıt ol</button>
+      </div>
+      <label>Kullanıcı adı</label>
+      <input id="inUser" type="text" disabled placeholder="Önce Microsoft'a bağlan">
+      <label>Şifre</label>
+      <input id="inPass" type="password" autocomplete="off" placeholder="Şifre">
+      <div id="rowPass2" class="hidden">
+        <label>Şifre (tekrar)</label>
+        <input id="inPass2" type="password" autocomplete="off" placeholder="Şifre tekrar">
+      </div>
+      <button id="btnYedili" class="btn primary wide">Giriş yap</button>
+    </section>
+
+    <p id="authMsg" class="msg"></p>
+  </main>
+
+  <!-- ===== ANA EKRAN ===== -->
+  <main id="home" class="screen hidden">
+    <aside class="side">
+      <img class="logo-side" src="../../assets/logo.png" alt="YediliNETWORK">
+      <div class="profile">
+        <div class="avatar" id="avatar">Y</div>
+        <div>
+          <div id="pName" class="pname">-</div>
+          <div class="muted small">Yedili hesabı bağlı</div>
+        </div>
+      </div>
+      <div class="server">
+        <div class="muted small">Otomatik eklenen sunucu</div>
+        <div class="sname" id="srvName">YediliNETWORK</div>
+        <div class="sip" id="srvIp"></div>
+      </div>
+      <div class="spacer"></div>
+      <button id="btnFolder" class="btn ghost wide">Oyun klasörünü aç</button>
+      <button id="btnLogout" class="btn danger wide">Hesaptan çıkış yap</button>
+    </aside>
+
+    <section class="play">
+      <h1>Oynamaya hazır mısın?</h1>
+
+      <div class="card">
+        <div class="row between">
+          <h2>Sürüm</h2>
+          <label class="check"><input type="checkbox" id="chkSnap"> Snapshot sürümlerini göster</label>
+        </div>
+        <select id="selVersion" size="1"></select>
+        <p id="verInfo" class="muted small"></p>
+
+        <div class="row between top">
+          <h2>Bellek (RAM)</h2><span id="ramVal" class="muted">4 GB</span>
+        </div>
+        <input id="rngRam" type="range" min="2048" max="16384" step="512" value="4096">
+      </div>
+
+      <button id="btnPlay" class="btn play-btn">OYNA</button>
+
+      <div id="progress" class="progress hidden">
+        <div class="bar"><div id="barFill"></div></div>
+        <div id="progText" class="muted small"></div>
+      </div>
+      <p id="homeMsg" class="msg"></p>
+
+      <details class="log"><summary>Oyun kaydı</summary><pre id="logBox"></pre></details>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

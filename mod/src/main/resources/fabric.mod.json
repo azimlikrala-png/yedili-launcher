@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "yedilinw",
+  "version": "${version}",
+  "name": "YediliNW Tema",
+  "description": "YediliNETWORK mavi-beyaz oyun ici tema: ana menu logosu ve ESC menusu.",
+  "authors": ["YediliNETWORK"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/yedilinw/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["live.yedilinw.mod.YediliClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~${minecraft}",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

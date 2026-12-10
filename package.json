@@ -1,0 +1,75 @@
+{
+  "name": "yedili-launcher",
+  "productName": "Yedili Launcher",
+  "version": "0.1.0",
+  "description": "YediliNETWORK Minecraft Launcher",
+  "main": "src/main.js",
+  "author": "YediliNETWORK",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "dependencies": {
+    "minecraft-launcher-core": "^3.18.2",
+    "msmc": "^5.0.5",
+    "prismarine-nbt": "^2.5.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "live.mangoohost.yedilinw.launcher",
+    "productName": "Yedili Launcher",
+    "icon": "build/icon.png",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.games",
+      "artifactName": "Yedili-Launcher.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Game",
+      "artifactName": "Yedili-Launcher.${ext}"
+    },
+    "extraResources": [
+      {
+        "from": "bundled-mods",
+        "to": "bundled-mods",
+        "filter": [
+          "*.jar"
+        ]
+      }
+    ],
+    "nsis": {
+      "artifactName": "Yedili-Launcher-Setup.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "dmg": {
+      "artifactName": "Yedili-Launcher.${ext}"
+    },
+    "appImage": {
+      "artifactName": "Yedili-Launcher.${ext}"
+    }
+  }
+}
