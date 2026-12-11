@@ -4,14 +4,17 @@
   "version": "0.1.0",
   "description": "YediliNETWORK Minecraft Launcher",
   "main": "src/main.js",
-  "author": "YediliNETWORK",
+  "author": {
+    "name": "YediliNETWORK",
+    "email": "azimlikrala-png@users.noreply.github.com"
+  },
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder",
-    "dist:win": "electron-builder --win",
-    "dist:mac": "electron-builder --mac",
-    "dist:linux": "electron-builder --linux"
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
   },
   "dependencies": {
     "minecraft-launcher-core": "^3.18.2",
@@ -49,7 +52,8 @@
         "deb"
       ],
       "category": "Game",
-      "artifactName": "Yedili-Launcher.${ext}"
+      "artifactName": "Yedili-Launcher.${ext}",
+      "maintainer": "YediliNETWORK <azimlikrala-png@users.noreply.github.com>"
     },
     "extraResources": [
       {
@@ -71,5 +75,6 @@
     "appImage": {
       "artifactName": "Yedili-Launcher.${ext}"
     }
-  }
+  },
+  "homepage": "https://yedililauncher.vercel.app"
 }
