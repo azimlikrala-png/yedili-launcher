@@ -8,6 +8,19 @@
   let mode = 'login'; // login | register
   let busy = false;
 
+  // ---------- tema ----------
+  function applyTheme(name) {
+    document.documentElement.setAttribute('data-theme', name);
+    $('btnTheme').textContent = name === 'dark' ? 'Açık tema' : 'Koyu tema';
+    try { localStorage.setItem('yedili-theme', name); } catch (e) {}
+  }
+  let savedTheme = 'light';
+  try { savedTheme = localStorage.getItem('yedili-theme') || 'light'; } catch (e) {}
+  applyTheme(savedTheme);
+  $('btnTheme').addEventListener('click', () => {
+    applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
   // ---------- yardimcilar ----------
   function say(el, text, ok) {
     el.textContent = text || '';

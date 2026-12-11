@@ -8,6 +8,7 @@
 </head>
 <body>
   <div class="bg"></div>
+  <button id="btnTheme" class="theme" title="Koyu / Açık tema">Koyu tema</button>
 
   <!-- ===== GIRIS EKRANI ===== -->
   <main id="auth" class="screen">
@@ -16,7 +17,7 @@
 
     <section class="card step" id="stepMs">
       <div class="step-head"><span class="num">1</span><h2>Microsoft hesabı</h2><span id="msBadge" class="badge hidden">Bağlı</span></div>
-      <p class="muted">Oyunu başlatmak için Minecraft Java Edition satın almış resmi hesabın gerekir.</p>
+      <p class="muted">Launcher'ı kullanmak için Minecraft Java Edition satın almış resmi bir Microsoft hesabı gerekir. Hesabın yoksa önce oyunu satın almalısın.</p>
       <div id="msAction">
         <button id="btnMs" class="btn primary">Microsoft ile bağlan</button>
         <a class="link" href="https://www.minecraft.net/tr-tr/store/minecraft-java-bedrock-edition-pc" target="_blank">Oyunu satın al / hesap oluştur</a>
@@ -26,13 +27,14 @@
 
     <section class="card step disabled" id="stepYedili">
       <div class="step-head"><span class="num">2</span><h2>Yedili hesabı</h2></div>
-      <p class="muted">Sunucudaki (AuthMe) hesabın. Kullanıcı adın Microsoft hesabındaki oyun adınla aynıdır.</p>
+      <p class="muted">Sunucudaki (AuthMe) hesabın. Kullanıcı adın, 1. adımda bağladığın Microsoft hesabındaki oyun adınla aynıdır ve otomatik gelir; sadece şifreni yazarsın.</p>
+      <p id="lockNote" class="lock-note">Önce 1. adımı tamamla.</p>
       <div class="tabs">
         <button class="tab active" data-tab="login">Giriş yap</button>
         <button class="tab" data-tab="register">Kayıt ol</button>
       </div>
       <label>Kullanıcı adı</label>
-      <input id="inUser" type="text" disabled placeholder="Önce Microsoft'a bağlan">
+      <input id="inUser" type="text" readonly placeholder="Microsoft hesabından otomatik gelir">
       <label>Şifre</label>
       <input id="inPass" type="password" autocomplete="off" placeholder="Şifre">
       <div id="rowPass2" class="hidden">

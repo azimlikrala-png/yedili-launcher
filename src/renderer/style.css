@@ -134,3 +134,41 @@ input[type=range] { width: 100%; margin-top: 10px; accent-color: var(--blue-500)
 .log { background: #fff; border: 1px solid #cfe1ff; border-radius: 12px; padding: 8px 12px; }
 .log summary { cursor: pointer; font-weight: 600; color: var(--blue-700); }
 #logBox { max-height: 180px; overflow: auto; font-size: 12px; white-space: pre-wrap; margin: 8px 0 0; color: #33466f; }
+
+.step .lock-note { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: var(--blue-700); }
+.step:not(.disabled) .lock-note { display: none; }
+input[readonly] { background: #eef3fb; color: #3b4f7d; cursor: default; }
+
+.theme {
+  position: fixed; top: 12px; right: 14px; z-index: 10;
+  border: 1.5px solid #bcd5ff; border-radius: 999px; padding: 7px 14px;
+  background: rgba(255,255,255,.85); color: var(--blue-700); font-weight: 700; font-size: 13px; cursor: pointer;
+}
+
+/* ---- koyu tema ---- */
+[data-theme="dark"] body { background: #0a1030; color: #e8efff; }
+[data-theme="dark"] .bg {
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(42,123,255,.22), transparent 60%),
+    radial-gradient(700px 500px at -10% 110%, rgba(19,71,214,.30), transparent 60%),
+    linear-gradient(180deg, #0b1235, #070b24);
+}
+[data-theme="dark"] h1, [data-theme="dark"] h2 { color: #d4e4ff; }
+[data-theme="dark"] .muted { color: #9fb2e6; }
+[data-theme="dark"] .card, [data-theme="dark"] .log {
+  background: #111a42; border-color: #243a85; box-shadow: 0 8px 24px rgba(0,0,0,.35);
+}
+[data-theme="dark"] input[type=text], [data-theme="dark"] input[type=password], [data-theme="dark"] select {
+  background: #0b1334; border-color: #2b4390; color: #e8efff;
+}
+[data-theme="dark"] input:disabled, [data-theme="dark"] input[readonly] { background: #0f1a45; color: #9fb2e6; }
+[data-theme="dark"] .tab { background: #17245a; color: #9cc2ff; }
+[data-theme="dark"] .tab.active { color: #fff; }
+[data-theme="dark"] .btn.ghost { background: rgba(255,255,255,.16); color: #fff; }
+[data-theme="dark"] .badge { background: #0f3b2a; color: #5ee0a0; }
+[data-theme="dark"] .link, [data-theme="dark"] .lock-note, [data-theme="dark"] .log summary { color: #7fb4ff; }
+[data-theme="dark"] .progress .bar { background: #1a2a66; }
+[data-theme="dark"] #logBox { color: #b9c9f2; }
+[data-theme="dark"] .theme { background: rgba(17,26,66,.9); border-color: #2b4390; color: #9cc2ff; }
+[data-theme="dark"] .msg { color: #ff7d90; }
+[data-theme="dark"] .msg.ok { color: #5ee0a0; }
